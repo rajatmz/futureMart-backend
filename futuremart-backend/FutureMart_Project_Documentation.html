@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FutureMart Project Documentation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.8;
+      color: #333;
+      background-color: #f5f5f5;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      background-color: #fff;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      border-bottom: 3px solid #3498db;
+      padding-bottom: 15px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2980b9;
+      font-size: 1.8em;
+      margin-top: 40px;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, #3498db, #2ecc71);
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    h3 {
+      color: #27ae60;
+      font-size: 1.3em;
+      margin-top: 25px;
+      margin-bottom: 15px;
+      border-left: 4px solid #27ae60;
+      padding-left: 10px;
+    }
+
+    h4 {
+      color: #8e44ad;
+      font-size: 1.1em;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+
+    .center-text {
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #7f8c8d;
+      font-size: 1.2em;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border: 1px solid #ddd;
+    }
+
+    th {
+      background: linear-gradient(to right, #3498db, #2980b9);
+      color: white;
+      font-weight: bold;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8f9fa;
+    }
+
+    tr:hover {
+      background-color: #e8f4f8;
+    }
+
+    ul {
+      margin: 15px 0;
+      padding-left: 30px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      background-color: #f4f4f4;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      color: #e74c3c;
+    }
+
+    pre {
+      background-color: #2c3e50;
+      color: #ecf0f1;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 15px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+
+    .api-box {
+      background-color: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .api-method {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    .method-get { background-color: #28a745; color: white; }
+    .method-post { background-color: #007bff; color: white; }
+    .method-put { background-color: #ffc107; color: black; }
+    .method-delete { background-color: #dc3545; color: white; }
+
+    .highlight-box {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .credentials-table th {
+      background: linear-gradient(to right, #e74c3c, #c0392b);
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .feature-item {
+      background-color: #e8f6f3;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #1abc9c;
+    }
+
+    hr {
+      border: none;
+      height: 2px;
+      background: linear-gradient(to right, #3498db, #2ecc71, #e74c3c);
+      margin: 30px 0;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 2px solid #3498db;
+      color: #7f8c8d;
+    }
+
+    @media print {
+      .container {
+        box-shadow: none;
+      }
+      h2 {
+        break-after: avoid;
+      }
+      pre {
+        white-space: pre-wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <h1>FutureMart</h1>
+    <p class="subtitle">Multi-Vendor E-Commerce Backend</p>
+    <p class="center-text"><strong>Project Documentation</strong></p>
+
+    <hr>
+
+    <h2>1. PROJECT INTRODUCTION</h2>
+
+    <p class="center-text"><strong>Project Name:</strong> FutureMart - Multi-Vendor Order & Inventory Management System</p>
+    <p class="center-text"><strong>Developer:</strong> Rajat Mittal</p>
+
+    <h3>Technology Stack</h3>
+    <table>
+      <tr><th>Layer</th><th>Technology</th></tr>
+      <tr><td>Runtime</td><td>Node.js</td></tr>
+      <tr><td>Framework</td><td>Express.js</td></tr>
+      <tr><td>Database</td><td>MongoDB with Mongoose ODM</td></tr>
+      <tr><td>Authentication</td><td>JWT (JSON Web Tokens)</td></tr>
+      <tr><td>Password Security</td><td>bcryptjs</td></tr>
+      <tr><td>Validation</td><td>express-validator</td></tr>
+      <tr><td>Security</td><td>Helmet, CORS, Rate Limiting</td></tr>
+    </table>
+
+    <hr>
+
+    <h2>2. PROBLEM STATEMENT</h2>
+    <p>Build a backend system for a multi-vendor e-commerce platform where:</p>
+    <ul>
+      <li><strong>Admins</strong> can manage vendors, view analytics, and control inventory</li>
+      <li><strong>Vendors</strong> can list products, manage stock, and fulfill orders</li>
+      <li><strong>Customers</strong> can browse products, place orders, and track deliveries</li>
+    </ul>
+
+    <hr>
+
+    <h2>3. KEY FEATURES IMPLEMENTED</h2>
+
+    <h3>Authentication & Authorization</h3>
+    <ul>
+      <li>JWT-based secure authentication</li>
+      <li>Role-based access control (Admin, Vendor, Customer)</li>
+      <li>Vendor approval workflow (Pending → Approved/Rejected)</li>
+      <li>Password hashing with bcrypt</li>
+      <li>Rate limiting on login (prevents brute force attacks)</li>
+    </ul>
+
+    <h3>Product Management</h3>
+    <ul>
+      <li>CRUD operations for products</li>
+      <li>Unique SKU validation</li>
+      <li>Category-based filtering</li>
+      <li>Search functionality</li>
+      <li>Soft delete (preserves order history)</li>
+    </ul>
+
+    <h3>Order Management</h3>
+    <ul>
+      <li>Multi-item order placement</li>
+      <li>Atomic stock updates using MongoDB transactions</li>
+      <li>Order status workflow: <code>placed → confirmed → packed → shipped → delivered</code></li>
+      <li>Order cancellation with automatic stock restoration</li>
+    </ul>
+
+    <h3>Inventory/Stock Management</h3>
+    <ul>
+      <li>Automatic stock reduction on order</li>
+      <li>Stock restoration on cancellation</li>
+      <li>Complete audit trail of stock changes</li>
+      <li>Admin can manually adjust stock</li>
+    </ul>
+
+    <h3>Admin Dashboard</h3>
+    <ul>
+      <li>Platform statistics</li>
+      <li>Top 5 vendors by sales</li>
+      <li>Top 5 selling products</li>
+      <li>Revenue reports with date filtering</li>
+    </ul>
+
+    <hr>
+
+    <h2>4. DATABASE SCHEMA</h2>
+
+    <h3>User Model</h3>
+    <pre>- name, email, password, role, phone, address
+- Vendor fields: vendorStatus, businessName, businessDescription</pre>
+
+    <h3>Product Model</h3>
+    <pre>- productName, description, price, discountPrice, stock
+- sku (unique), category, vendorId, status, isDeleted</pre>
+
+    <h3>Order Model</h3>
+    <pre>- orderNumber, customerId, items[], totalAmount
+- orderStatus, paymentStatus, address, statusHistory[]</pre>
+
+    <h3>StockLog Model</h3>
+    <pre>- productId, previousStock, newStock, changeType
+- changedBy, orderId, note</pre>
+
+    <hr>
+
+    <h2>5. COMPLETE API DOCUMENTATION</h2>
+    <p class="center-text"><strong>Base URL:</strong> <code>http://localhost:5000/api</code></p>
+
+    <h3>AUTHENTICATION APIs</h3>
+
+    <div class="api-box">
+      <h4>1. Register Customer</h4>
+      <p><span class="api-method method-post">POST</span> <code>/api/auth/register/customer</code></p>
+      <p><strong>Auth Required:</strong> No</p>
+      <p><strong>Body (JSON):</strong></p>
+      <pre>{
+  "name": "Test Customer",
+  "email": "testcustomer@example.com",
+  "password": "Test@123",
+  "phone": "9876543210",
+  "address": {
+    "street": "123 Test Street",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "zipCode": "400001"
+  }
+}</pre>
+    </div>
+
+    <div class="api-box">
+      <h4>2. Register Vendor</h4>
+      <p><span class="api-method method-post">POST</span> <code>/api/auth/register/vendor</code></p>
+      <p><strong>Auth Required:</strong> No</p>
+      <p><strong>Body (JSON):</strong></p>
+      <pre>{
+  "name": "Test Vendor",
+  "email": "testvendor@example.com",
+  "password": "Test@123",
+  "phone": "9876543211",
+  "businessName": "Test Store",
+  "businessDescription": "A test store for testing"
+}</pre>
+    </div>
+
+    <div class="api-box">
+      <h4>3. Login</h4>
+      <p><span class="api-method method-post">POST</span> <code>/api/auth/login</code></p>
+      <p><strong>Auth Required:</strong> No</p>
+      <p><strong>Body (JSON):</strong></p>
+      <pre>{
+  "email": "admin@futuremart.com",
+  "password": "Admin@123"
+}</pre>
+      <p><strong>Response:</strong> Returns JWT token</p>
+    </div>
+
+    <div class="api-box">
+      <h4>4. Get My Profile</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/auth/me</code></p>
+      <p><strong>Auth Required:</strong> Yes (Any role)</p>
+      <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;token&gt;</code></p>
+    </div>
+
+    <h3>USER MANAGEMENT APIs (Admin Only)</h3>
+
+    <div class="api-box">
+      <h4>5. Get All Vendors</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/users/vendors?page=1&limit=10</code></p>
+      <p><strong>Auth Required:</strong> Yes (Admin)</p>
+    </div>
+
+    <div class="api-box">
+      <h4>6. Get Pending Vendors</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/users/vendors/pending</code></p>
+      <p><strong>Auth Required:</strong> Yes (Admin)</p>
+    </div>
+
+    <div class="api-box">
+      <h4>7. Approve Vendor</h4>
+      <p><span class="api-method method-put">PUT</span> <code>/api/users/vendors/:vendorId/approve</code></p>
+      <p><strong>Auth Required:</strong> Yes (Admin)</p>
+    </div>
+
+    <div class="api-box">
+      <h4>8. Reject Vendor</h4>
+      <p><span class="api-method method-put">PUT</span> <code>/api/users/vendors/:vendorId/reject</code></p>
+      <p><strong>Auth Required:</strong> Yes (Admin)</p>
+    </div>
+
+    <div class="api-box">
+      <h4>9. Get All Customers</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/users/customers</code></p>
+      <p><strong>Auth Required:</strong> Yes (Admin)</p>
+    </div>
+
+    <h3>PRODUCT APIs</h3>
+
+    <div class="api-box">
+      <h4>10. Get All Products (Public)</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/products?page=1&limit=10</code></p>
+      <p><strong>Auth Required:</strong> No</p>
+      <p><strong>Optional Query Parameters:</strong></p>
+      <pre>?page=1&limit=10&category=Electronics&search=phone&minPrice=100&maxPrice=5000</pre>
+    </div>
+
+    <div class="api-box">
+      <h4>11. Get Categories</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/products/categories</code></p>
+      <p><strong>Auth Required:</strong> No</p>
+    </div>
+
+    <div class="api-box">
+      <h4>12. Get Single Product</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/products/:productId</code></p>
+      <p><strong>Auth Required:</strong> No</p>
+    </div>
+
+    <div class="api-box">
+      <h4>13. Get My Products (Vendor)</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/products/vendor/my-products</code></p>
+      <p><strong>Auth Required:</strong> Yes (Vendor)</p>
+    </div>
+
+    <div class="api-box">
+      <h4>14. Create Product (Vendor)</h4>
+      <p><span class="api-method method-post">POST</span> <code>/api/products</code></p>
+      <p><strong>Auth Required:</strong> Yes (Approved Vendor)</p>
+      <p><strong>Body (JSON):</strong></p>
+      <pre>{
+  "productName": "Test Product",
+  "description": "This is a test product description",
+  "price": 999,
+  "discountPrice": 799,
+  "stock": 50,
+  "sku": "TEST-001",
+  "category": "Electronics"
+}</pre>
+    </div>
+
+    <div class="api-box">
+      <h4>15. Update Product (Vendor)</h4>
+      <p><span class="api-method method-put">PUT</span> <code>/api/products/:productId</code></p>
+      <p><strong>Auth Required:</strong> Yes (Vendor - Owner)</p>
+      <p><strong>Body (JSON):</strong></p>
+      <pre>{
+  "price": 1099,
+  "stock": 60
+}</pre>
+    </div>
+
+    <div class="api-box">
+      <h4>16. Delete Product (Vendor)</h4>
+      <p><span class="api-method method-delete">DELETE</span> <code>/api/products/:productId</code></p>
+      <p><strong>Auth Required:</strong> Yes (Vendor - Owner)</p>
+    </div>
+
+    <h3>ORDER APIs</h3>
+
+    <div class="api-box">
+      <h4>17. Place Order (Customer)</h4>
+      <p><span class="api-method method-post">POST</span> <code>/api/orders</code></p>
+      <p><strong>Auth Required:</strong> Yes (Customer)</p>
+      <p><strong>Body (JSON):</strong></p>
+      <pre>{
+  "items": [
+    {
+      "productId": "PRODUCT_ID_HERE",
+      "quantity": 2
+    }
+  ],
+  "address": {
+    "street": "123 Main Street",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "zipCode": "400001"
+  }
+}</pre>
+    </div>
+
+    <div class="api-box">
+      <h4>18. Get My Orders (Customer)</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/orders/my-orders</code></p>
+      <p><strong>Auth Required:</strong> Yes (Customer)</p>
+    </div>
+
+    <div class="api-box">
+      <h4>19. Cancel Order (Customer)</h4>
+      <p><span class="api-method method-put">PUT</span> <code>/api/orders/:orderId/cancel</code></p>
+      <p><strong>Auth Required:</strong> Yes (Customer)</p>
+      <p><strong>Body (JSON):</strong></p>
+      <pre>{
+  "reason": "Changed my mind"
+}</pre>
+    </div>
+
+    <div class="api-box">
+      <h4>20. Get Vendor Orders</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/orders/vendor-orders</code></p>
+      <p><strong>Auth Required:</strong> Yes (Vendor)</p>
+    </div>
+
+    <div class="api-box">
+      <h4>21. Update Order Status (Vendor/Admin)</h4>
+      <p><span class="api-method method-put">PUT</span> <code>/api/orders/:orderId/status</code></p>
+      <p><strong>Auth Required:</strong> Yes (Vendor/Admin)</p>
+      <p><strong>Body (JSON):</strong></p>
+      <pre>{
+  "status": "confirmed",
+  "note": "Order confirmed by vendor"
+}</pre>
+      <p><strong>Valid Status Values:</strong> <code>confirmed</code>, <code>packed</code>, <code>shipped</code>, <code>delivered</code></p>
+    </div>
+
+    <div class="api-box">
+      <h4>22. Get All Orders (Admin)</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/orders</code></p>
+      <p><strong>Auth Required:</strong> Yes (Admin)</p>
+    </div>
+
+    <div class="api-box">
+      <h4>23. Get Single Order</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/orders/:orderId</code></p>
+      <p><strong>Auth Required:</strong> Yes (Owner/Admin)</p>
+    </div>
+
+    <h3>STOCK LOG APIs</h3>
+
+    <div class="api-box">
+      <h4>24. Get My Products Stock Logs (Vendor)</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/stock-logs/my-products</code></p>
+      <p><strong>Auth Required:</strong> Yes (Vendor)</p>
+    </div>
+
+    <div class="api-box">
+      <h4>25. Get Product Stock Logs</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/stock-logs/product/:productId</code></p>
+      <p><strong>Auth Required:</strong> Yes (Vendor/Admin)</p>
+    </div>
+
+    <div class="api-box">
+      <h4>26. Get All Stock Logs (Admin)</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/stock-logs</code></p>
+      <p><strong>Auth Required:</strong> Yes (Admin)</p>
+    </div>
+
+    <div class="api-box">
+      <h4>27. Admin Adjust Stock</h4>
+      <p><span class="api-method method-post">POST</span> <code>/api/stock-logs/adjust</code></p>
+      <p><strong>Auth Required:</strong> Yes (Admin)</p>
+      <p><strong>Body (JSON):</strong></p>
+      <pre>{
+  "productId": "PRODUCT_ID_HERE",
+  "newStock": 100,
+  "note": "Stock adjustment by admin"
+}</pre>
+    </div>
+
+    <h3>ADMIN DASHBOARD APIs</h3>
+
+    <div class="api-box">
+      <h4>28. Get Dashboard Stats</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/admin/dashboard</code></p>
+      <p><strong>Auth Required:</strong> Yes (Admin)</p>
+    </div>
+
+    <div class="api-box">
+      <h4>29. Get Top Vendors</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/admin/top-vendors</code></p>
+      <p><strong>Auth Required:</strong> Yes (Admin)</p>
+    </div>
+
+    <div class="api-box">
+      <h4>30. Get Top Products</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/admin/top-products</code></p>
+      <p><strong>Auth Required:</strong> Yes (Admin)</p>
+    </div>
+
+    <div class="api-box">
+      <h4>31. Get Revenue Report</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/admin/revenue-report?groupBy=day</code></p>
+      <p><strong>Auth Required:</strong> Yes (Admin)</p>
+      <p><strong>Query Parameters:</strong></p>
+      <pre>?groupBy=day (or week, month)
+?startDate=2024-01-01&endDate=2024-12-31</pre>
+    </div>
+
+    <div class="api-box">
+      <h4>32. Get Recent Activities</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/admin/recent-activities</code></p>
+      <p><strong>Auth Required:</strong> Yes (Admin)</p>
+    </div>
+
+    <h3>HEALTH CHECK</h3>
+
+    <div class="api-box">
+      <h4>33. API Health</h4>
+      <p><span class="api-method method-get">GET</span> <code>/api/health</code></p>
+      <p><strong>Auth Required:</strong> No</p>
+    </div>
+
+    <hr>
+
+    <h2>6. TEST CREDENTIALS</h2>
+
+    <table class="credentials-table">
+      <tr><th>Role</th><th>Email</th><th>Password</th></tr>
+      <tr><td>Admin</td><td>admin@futuremart.com</td><td>Admin@123</td></tr>
+      <tr><td>Vendor (Approved)</td><td>vendor1@futuremart.com</td><td>Vendor@123</td></tr>
+      <tr><td>Vendor (Approved)</td><td>vendor2@futuremart.com</td><td>Vendor@123</td></tr>
+      <tr><td>Vendor (Pending)</td><td>vendor3@futuremart.com</td><td>Vendor@123</td></tr>
+      <tr><td>Customer</td><td>john@customer.com</td><td>Customer@123</td></tr>
+      <tr><td>Customer</td><td>jane@customer.com</td><td>Customer@123</td></tr>
+    </table>
+
+    <hr>
+
+    <h2>7. SECURITY FEATURES</h2>
+
+    <table>
+      <tr><th>Feature</th><th>Implementation</th></tr>
+      <tr><td>Password Hashing</td><td>bcrypt with salt rounds</td></tr>
+      <tr><td>Authentication</td><td>JWT tokens (7-day expiry)</td></tr>
+      <tr><td>Rate Limiting</td><td>5 login attempts per 15 minutes</td></tr>
+      <tr><td>Input Validation</td><td>express-validator</td></tr>
+      <tr><td>Security Headers</td><td>Helmet.js</td></tr>
+      <tr><td>CORS</td><td>Enabled for cross-origin requests</td></tr>
+    </table>
+
+    <hr>
+
+    <h2>8. PROJECT ARCHITECTURE</h2>
+
+    <pre>
+┌─────────────────────────────────────────────────────────┐
+│                      CLIENT                              │
+│              (Postman / Frontend App)                    │
+└─────────────────────────┬───────────────────────────────┘
+                          │ HTTP Requests
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│                   EXPRESS SERVER                         │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐     │
+│  │   Routes    │→ │ Middleware  │→ │ Controllers │     │
+│  └─────────────┘  └─────────────┘  └─────────────┘     │
+│         │                │                │             │
+│         ▼                ▼                ▼             │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐     │
+│  │ Validators  │  │    Auth     │  │   Models    │     │
+│  └─────────────┘  └─────────────┘  └─────────────┘     │
+└─────────────────────────┬───────────────────────────────┘
+                          │ Mongoose ODM
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│                     MONGODB                              │
+│    Users │ Products │ Orders │ StockLogs                │
+└─────────────────────────────────────────────────────────┘
+    </pre>
+
+    <hr>
+
+    <h2>9. PROJECT STRUCTURE</h2>
+
+    <pre>
+futuremart-backend/
+├── src/
+│   ├── config/
+│   │   ├── db.js              # Database connection
+│   │   └── constants.js       # Application constants
+│   ├── controllers/
+│   │   ├── auth.controller.js
+│   │   ├── user.controller.js
+│   │   ├── product.controller.js
+│   │   ├── order.controller.js
+│   │   ├── stockLog.controller.js
+│   │   └── admin.controller.js
+│   ├── middleware/
+│   │   ├── auth.js            # Authentication middleware
+│   │   ├── errorHandler.js    # Global error handler
+│   │   └── rateLimiter.js     # Rate limiting
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── Product.js
+│   │   ├── Order.js
+│   │   └── StockLog.js
+│   ├── routes/
+│   │   ├── auth.routes.js
+│   │   ├── user.routes.js
+│   │   ├── product.routes.js
+│   │   ├── order.routes.js
+│   │   ├── stockLog.routes.js
+│   │   └── admin.routes.js
+│   ├── validators/
+│   │   ├── auth.validator.js
+│   │   ├── product.validator.js
+│   │   └── order.validator.js
+│   ├── utils/
+│   │   ├── helpers.js         # Utility functions
+│   │   └── seed.js            # Database seeding
+│   └── server.js              # Application entry point
+├── .env                       # Environment variables
+├── package.json
+└── README.md
+    </pre>
+
+    <hr>
+
+    <h2>10. HOW TO RUN</h2>
+
+    <h3>For macOS / Linux</h3>
+    <pre>
+# 1. Start MongoDB
+brew services start mongodb-community
+
+# 2. Navigate to project
+cd futuremart-backend
+
+# 3. Install dependencies
+npm install
+
+# 4. Seed database
+npm run seed
+
+# 5. Start server
+npm run dev
+    </pre>
+
+    <h3>For Windows</h3>
+
+    <p><strong>Step 1: Install MongoDB</strong></p>
+    <ul>
+      <li>Download MongoDB Community Server from: https://www.mongodb.com/try/download/community</li>
+      <li>Run the installer and select "Complete" installation</li>
+      <li>Check "Install MongoDB as a Service" during setup</li>
+      <li>MongoDB will start automatically as a Windows service</li>
+    </ul>
+
+    <p><strong>Step 2: Verify MongoDB is Running</strong></p>
+    <pre>
+# Open Command Prompt and run:
+mongosh
+# If it connects, MongoDB is running
+    </pre>
+
+    <p><strong>Step 3: Navigate to Project</strong></p>
+    <pre>cd C:\path\to\futuremart-backend</pre>
+
+    <p><strong>Step 4: Install Dependencies</strong></p>
+    <pre>npm install</pre>
+
+    <p><strong>Step 5: Seed Database</strong></p>
+    <pre>npm run seed</pre>
+
+    <p><strong>Step 6: Start Server</strong></p>
+    <pre>npm run dev</pre>
+
+    <p><strong>Alternative: Start MongoDB Manually on Windows</strong></p>
+    <pre>"C:\Program Files\MongoDB\Server\7.0\bin\mongod.exe" --dbpath="C:\data\db"</pre>
+
+    <p><strong>Note:</strong> Make sure Node.js is installed on Windows. Download from: https://nodejs.org/</p>
+
+    <hr>
+
+    <h2>11. FUTURE ENHANCEMENTS</h2>
+
+    <ul>
+      <li>Payment gateway integration (Razorpay/Stripe)</li>
+      <li>Email notifications</li>
+      <li>Image upload for products</li>
+      <li>Real-time order tracking</li>
+      <li>Mobile app API optimization</li>
+      <li>Caching with Redis</li>
+    </ul>
+
+    <hr>
+
+    <h2>12. CONCLUSION</h2>
+
+    <p>FutureMart is a comprehensive multi-vendor e-commerce backend solution that demonstrates:</p>
+    <ul>
+      <li>Clean code architecture</li>
+      <li>RESTful API design</li>
+      <li>Secure authentication practices</li>
+      <li>Database transaction handling</li>
+      <li>Role-based access control</li>
+      <li>Scalable project structure</li>
+    </ul>
+
+    <p>This project showcases proficiency in Node.js, Express.js, MongoDB, and modern backend development practices.</p>
+
+    <hr>
+
+    <div class="footer">
+      <p><strong>Project Repository:</strong> futuremart-backend</p>
+      <p><strong>Developer:</strong> Rajat Mittal</p>
+      <p><strong>Date:</strong> March 2026</p>
+    </div>
+
+  </div>
+</body>
+</html>
